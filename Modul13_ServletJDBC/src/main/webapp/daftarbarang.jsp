@@ -11,8 +11,11 @@
     <body>
         <h2>Daftar Barang</h2>
 
-        <% if (request.getAttribute("error") != null) { %>
-            <p style="color: red;">Error: <%= HtmlUtil.escape(request.getAttribute("error")) %></p>
+        <p>Login sebagai: <b><%= HtmlUtil.escape(session.getAttribute("username"))%></b> |
+            <a href="LoginServlet?logout">Logout</a></p>
+
+        <% if (request.getAttribute("error") != null) {%>
+        <p style="color: red;">Error: <%= HtmlUtil.escape(request.getAttribute("error"))%></p>
         <% } %>
 
         <table border="1" cellpadding="6">
@@ -26,8 +29,13 @@
                     for (Barang b : list) {
             %>
             <tr>
-                <td><%= b.getId() %></td>
-                <td><%= HtmlUtil.escape(b.getNama()) %></td>
+                <td><%= b.getId()%></td>
+                <td><%= HtmlUtil.escape(b.getNama())%></td>
+                <td>
+                    <a href = "BarangServlet?menu=edit&id=<%= b.getId()%>">Edit</a>|
+                    <a href="BarangServlet?menu=del&id=<%= b.getId()%>"
+                       onclick="return confirm('Hapus barang ini ?')";> Hapus </a> 
+                </td>
             </tr>
             <%
                     }

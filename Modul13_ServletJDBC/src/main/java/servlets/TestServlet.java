@@ -16,6 +16,12 @@ public class TestServlet extends HttpServlet {
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        if (request.getSession().getAttribute("username") == null) {
+            response.sendRedirect("LoginServlet");
+            return;
+        }
+        
         JDBC db = new JDBC();
         db.runQuery("INSERT INTO barang (nama) VALUES (?)", "PC");
 

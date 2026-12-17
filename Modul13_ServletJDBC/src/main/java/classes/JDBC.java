@@ -65,6 +65,27 @@ public class JDBC {
         return list;
     }
 
+    // 14.2 Mengambil satu barang berdasarkan id (untuk mengisi form edit).
+    // Hasilnya null jika id tidak ditemukan.
+    public Barang getBarangById(int id) {
+        Barang barang = null;
+        try (Connection con = connect();
+             PreparedStatement ps = con.prepareStatement("SELECT id, nama FROM barang WHERE id = ?")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    barang = new Barang(rs.getInt("id"), rs.getString("nama"));
+                }
+            }
+            sukses = true;
+            message = "DB connected";
+        } catch (SQLException e) {
+            sukses = false;
+            message = e.getMessage();
+        }
+        return barang;
+    }
+
     public boolean isSukses() {
         return sukses;
     }

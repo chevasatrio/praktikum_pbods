@@ -1,4 +1,5 @@
 package com.mycompany.modul10;
+
 import java.util.Scanner;
 
 public class ThrowThrows {
@@ -21,6 +22,6 @@ public class ThrowThrows {
             System.out.println("Error: " + e.getMessage());
         }
         System.out.println("Program selesai");
-    sc.close();
+        sc.close();
     }
 }
